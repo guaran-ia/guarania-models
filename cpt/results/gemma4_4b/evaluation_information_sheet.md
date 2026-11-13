@@ -5,14 +5,18 @@
 | Model | Variant | Training Method | Training Data | LoRA Rank |
 | --- | --- | --- | --- | --- |
 | Gemma4 4B | base | Base |  |  |
-| Gemma4 4B | C1 | Full CPT | Kuatia |  |
-| Gemma4 4B | C2 | Full CPT | Kuatia without synthetic |  |
-| Gemma4 4B | C3 | Full CPT | Kuatia + 20% Spanish FineWeb-Edu |  |
-| Gemma4 4B | C4 | Full CPT | Kuatia without synthetic + 20% Spanish FineWeb-Edu |  |
-| Gemma4 4B | C5 | Full CPT | Kuatia + 20% FineWeb-Edu |  |
-| Gemma4 4B | C6 | Full CPT | Kuatia without synthetic + 20% FineWeb-Edu |  |
-| Gemma4 4B | C7 | Full CPT | Kuatia + 10% Spanish FineWeb-Edu + 10% FineWeb-Edu |  |
-| Gemma4 4B | C8 | Full CPT | Kuatia without synthetic + 10% Spanish FineWeb-Edu + 10% FineWeb-Edu |  |
+| Gemma4 4B | C1 (Full CPT) | Full CPT | Kuatia |  |
+| Gemma4 4B | C2 (Full CPT) | Full CPT | Kuatia without synthetic |  |
+| Gemma4 4B | C3 (Full CPT) | Full CPT | Kuatia + 20% Spanish FineWeb-Edu |  |
+| Gemma4 4B | C4 (Full CPT) | Full CPT | Kuatia without synthetic + 20% Spanish FineWeb-Edu |  |
+| Gemma4 4B | C5 (Full CPT) | Full CPT | Kuatia + 20% FineWeb-Edu |  |
+| Gemma4 4B | C6 (Full CPT) | Full CPT | Kuatia without synthetic + 20% FineWeb-Edu |  |
+| Gemma4 4B | C7 (Full CPT) | Full CPT | Kuatia + 10% Spanish FineWeb-Edu + 10% FineWeb-Edu |  |
+| Gemma4 4B | C8 (Full CPT) | Full CPT | Kuatia without synthetic + 10% Spanish FineWeb-Edu + 10% FineWeb-Edu |  |
+| Gemma4 4B | C7 (LoRA r128) | LoRA | Kuatia + 10% Spanish FineWeb-Edu + 10% FineWeb-Edu | 128 |
+| Gemma4 4B | C7 (LoRA r256) | LoRA | Kuatia + 10% Spanish FineWeb-Edu + 10% FineWeb-Edu | 256 |
+| Gemma4 4B | C7 (LoRA r512) | LoRA | Kuatia + 10% Spanish FineWeb-Edu + 10% FineWeb-Edu | 512 |
+| Gemma4 4B | C7 (LoRA r64) | LoRA | Kuatia + 10% Spanish FineWeb-Edu + 10% FineWeb-Edu | 64 |
 
 ## Benchmarks
 
