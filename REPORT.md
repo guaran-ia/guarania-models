@@ -260,22 +260,23 @@ This overall proximity suggests that **multilingual performance is retained thro
 
 *Note: In bold the highest value per row. In parentheses the 95% confidence intervals (CI), which are approximate normal intervals computed as the score or average ± 1.96 times its standard error. Gain columns show signed score-point differences from the corresponding base model.*
 
-The language-level averages (see table below) show the same broad pattern: the Guarani average increases
-by `3.13`–`6.15` points over the base score, while `English` remains within `2.01`
-points of its base average and Spanish within `1.94` points of its base average in the worst cases. 
-**These averages further indicate stronger Guarani performance alongside substantial retention of English and Spanish**.
+The language-level averages (see table below) show stronger Guarani performance, with gains of
+`3.13`–`6.15` points over the base. English averages are `2.19`–`4.36` points below base, while
+Spanish averages are `2.83`–`3.97` points below base. This suggests that the full CPT variants
+retain much of their English and Spanish benchmark performance, though the size of the drop varies
+by training configuration.
 
 | Variant | Guarani Average | Guarani Gain | English Average | English Gain | Spanish Average | Spanish Gain |
 | --- | --- | --- | --- | --- | --- | --- |
-| base | 31.66 | -- | **59.73** | -- | **59.75** | -- |
-| C1 | 36.19 | +4.53 | 58.88 | -0.85 | 58.29 | -1.46 |
-| C2 | 35.09 | +3.43 | 57.72 | -2.01 | 58.34 | -1.40 |
-| C3 | 35.58 | +3.93 | 58.25 | -1.47 | 58.33 | -1.42 |
-| C4 | 35.55 | +3.89 | 57.81 | -1.92 | 58.01 | -1.73 |
-| C5 | 36.07 | +4.41 | 59.71 | **-0.02** | 57.94 | -1.80 |
-| C6 | 34.78 | +3.13 | 58.88 | -0.85 | 57.80 | -1.94 |
-| C7 | 37.42 | +5.76 | 59.34 | -0.39 | 58.33 | -1.42 |
-| C8 | **37.81** | **+6.15** | 58.83 | -0.90 | 58.82 | **-0.93** |
+| base | 31.66 | -- | **65.35** | -- | **65.65** | -- |
+| C1 | 36.19 | +4.53 | 62.23 | -3.11 | 62.14 | -3.52 |
+| C2 | 35.09 | +3.43 | 60.99 | -4.36 | 62.33 | -3.32 |
+| C3 | 35.58 | +3.93 | 61.47 | -3.87 | 62.17 | -3.48 |
+| C4 | 35.55 | +3.89 | 61.07 | -4.28 | 61.86 | -3.80 |
+| C5 | 36.07 | +4.41 | 63.15 | **-2.19** | 61.76 | -3.89 |
+| C6 | 34.78 | +3.13 | 62.35 | -3.00 | 61.69 | -3.97 |
+| C7 | 37.42 | +5.76 | 62.74 | -2.61 | 62.17 | -3.49 |
+| C8 | **37.81** | **+6.15** | 62.26 | -3.09 | 62.82 | **-2.83** |
 
 *Note: In bold the highest value per column. Gain columns show signed score-point differences from the corresponding base model.*
 
@@ -294,6 +295,138 @@ ranks second among CPT variants, and its Spanish average is among the strongest.
 #### Finding the CPT method
 
 With `C7` selected as the most promising data configuration, the next step is to 
-compare `full CPT` with `LoRA`. The comparison uses `Gemma-3 E4B` models trained 
+compare full CPT with LoRA. The comparison uses `Gemma-4 E4B-PT` models trained 
 on `C7`, with LoRA ranks of `64`, `128`, `256`, and `512`.
 
+The tables below compare the base model, full CPT on `C7`, and each LoRA rank. The
+language averages summarize performance by language; the benchmark table gives the
+underlying task scores.
+
+| Variant | Guarani Average | Guarani Gain | English Average (95% CI) | English Gain | Spanish Average (95% CI) | Spanish Gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| base | 31.66 | -- | **65.35 (63.93, 66.77)** | -- | **65.65 (64.19, 67.12)** | -- |
+| C7 (Full CPT) | 37.42 | +5.76 | 62.74 (61.27, 64.20) | -2.61 | 62.17 (60.68, 63.65) | -3.49 |
+| C7 (LoRA r64) | 36.85 | +5.19 | 63.15 (61.76, 64.55) | -2.19 | 63.29 (61.81, 64.77) | -2.37 |
+| C7 (LoRA r128) | 37.38 | +5.73 | 64.09 (62.63, 65.55) | -1.26 | 64.22 (62.74, 65.71) | -1.43 |
+| C7 (LoRA r256) | **38.67** | **+7.01** | 64.10 (62.61, 65.59) | -1.25 | 63.90 (62.43, 65.37) | -1.76 |
+| C7 (LoRA r512) | 38.31 | +6.65 | 62.25 (60.79, 63.72) | -3.09 | 62.43 (60.93, 63.92) | -3.23 |
+
+*Note: 95% confidence intervals are approximate normal intervals computed as the average score ± 1.96 times its propagated standard error.*
+
+From the table above, LoRA rank 256 achieves the highest average score for Guarani, 
+gaining 7.01 points over the base model. It also has the smallest English 
+average-score drop, at 1.25 points. For Spanish, LoRA rank 128 has the smallest 
+drop, at 1.43 points—just 0.33 points less than rank 256.
+
+**LoRA performance on the Guarani benchmarks**
+
+For the Guarani benchmarks, `LoRA rank 256` leads on `Global MMLU Lite`, `Belebele`, 
+and `MultiWikiQA`. On `MGSM`, `rank 128` matches the base score, while the other ranks 
+score lower; `rank 256` has the smallest drop among them. On `WNLI`, `full CPT` achieves
+the highest the performance. For `FLORES+` translation, `rank 512` performs best on 
+three of the four directions, while `rank 256` leads on Guarani-to-English. In sum,
+LoRA models outperform the base model on every benchmark except MGSM, where `rank 
+128` matches the base score. They also outperform the full-CPT variant on every 
+benchmark except WNLI. On average, `rank 256` achieves the highest performance.
+
+| Benchmark | Base | C7 Full CPT | Gain C7 Full | LoRA r64 | Gain r64 | LoRA r128 | Gain r128 | LoRA r256 | Gain r256 | LoRA r512 | Gain r512 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Global MMLU Lite GN (acc) | 46.00 (41.11, 50.89) | 45.50 (40.61, 50.39) | -0.50 | 47.75 (42.85, 52.65) | +1.75 | 47.50 (42.60, 52.40) | +1.50 | **49.50 (44.59, 54.41)** | +3.50 | 47.25 (42.35, 52.15) | +1.25 |
+| MGSM GN (exact_match) | **9.86 (4.94, 14.78)** | 9.15 (4.39, 13.91) | -0.71 | 6.34 (2.32, 10.36) | -3.52 | **9.86 (4.94, 14.78)** | +0.00 | 8.45 (3.86, 13.04) | -1.41 | 5.63 (1.82, 9.44) | -4.23 |
+| WNLI GN (acc) | 44.90 (30.83, 58.97) | **48.98 (34.84, 63.12)** | +4.08 | 40.82 (26.92, 54.72) | -4.08 | 40.82 (26.92, 54.72) | -4.08 | 40.82 (26.92, 54.72) | -4.08 | 44.90 (30.83, 58.97) | +0.00 |
+| Belebele GN (acc) | 52.22 (48.95, 55.49) | 55.56 (52.31, 58.81) | +3.34 | 55.22 (51.97, 58.47) | +3.00 | 56.78 (53.54, 60.02) | +4.56 | **59.56 (56.35, 62.77)** | +7.34 | **59.56 (56.35, 62.77)** | +7.34 |
+| MultiWikiQA GN (F1) | 42.83 (41.66, 44.00) | 36.32 (35.21, 37.43) | -6.51 | 41.04 (39.91, 42.17) | -1.79 | 39.01 (37.87, 40.15) | -3.82 | **42.86 (41.70, 44.02)** | +0.03 | 41.05 (39.90, 42.20) | -1.78 |
+| FLORES+ EN→GN (chrF++) | 8.48 | 30.05 | +21.57 | 29.55 | +21.07 | 30.03 | +21.55 | 31.59 | +23.11 | **32.16** | +23.68 |
+| FLORES+ GN→EN (chrF++) | 37.94 | 44.47 | +6.53 | 44.14 | +6.20 | 45.16 | +7.22 | **46.11** | +8.17 | 44.77 | +6.83 |
+| FLORES+ ES→GN (chrF++) | 9.30 | 29.60 | +20.30 | 29.52 | +20.22 | 29.96 | +20.66 | 31.11 | +21.81 | **31.39** | +22.09 |
+| FLORES+ GN→ES (chrF++) | 33.40 | 37.11 | +3.71 | 37.26 | +3.86 | 37.34 | +3.94 | 38.07 | +4.67 | **38.11** | +4.71 |
+| Average | 31.66 | 37.42 | +5.76 | 36.85 | +5.19 | 37.38 | +5.72 | **38.67** | +7.01 | 38.31 | +6.65 |
+
+*Note. In bold the highest value per column. Gain columns show signed score-point 
+differences from the corresponding base model. In parenthesis the 95% confidence 
+intervals, which approximates normal intervals computed as the average score ± 1.96 
+times its propagated standard error.*
+
+**LoRA multilingual performance**
+
+The base model leads on most Spanish benchmarks. As the table below shows, 
+`LoRA rank 256` matches its `ARC Challenge` score, and `ranks 64` and `256` are closest 
+to the base on five benchmarks each. Among the LoRA variants, `rank 64` scores highest 
+on `Global MMLU Lite`, `Belebele`, `MultiWikiQA`, `COPA`, and `MGSM`. `Rank 256` scores highest 
+on `ARC Easy`, `ARC Challenge`, `PIQA`, `HellaSwag`, and `GPQA`. `WNLI` is an exception: ranks 
+128 and 512 both outperform the base. On average, `rank 128` followed by `rank 256` 
+are the variants that produce the smalles lost.
+
+**Spanish performance**
+
+| Benchmark | Base | C7 Full CPT | Gain C7 Full | LoRA r64 | Gain r64 | LoRA r128 | Gain r128 | LoRA r256 | Gain r256 | LoRA r512 | Gain r512 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Global MMLU Lite ES (acc) | **70.00 (65.50, 74.50)** | 63.50 (58.78, 68.22) | -6.50 | 67.75 (63.16, 72.34) | -2.25 | 66.25 (61.61, 70.89) | -3.75 | 64.25 (59.55, 68.95) | -5.75 | 62.75 (58.01, 67.49) | -7.25 |
+| Belebele ES (acc) | **84.78 (82.43, 87.13)** | 80.33 (77.73, 82.93) | -4.45 | 82.78 (80.31, 85.25) | -2.00 | 81.44 (78.90, 83.98) | -3.34 | 82.44 (79.95, 84.93) | -2.34 | 80.22 (77.62, 82.82) | -4.56 |
+| MultiWikiQA ES (F1) | **79.63 (78.72, 80.54)** | 70.76 (69.71, 71.81) | -8.87 | 75.31 (74.32, 76.30) | -4.32 | 73.79 (72.78, 74.80) | -5.84 | 73.95 (72.94, 74.96) | -5.68 | 73.02 (71.99, 74.05) | -6.61 |
+| ARC Easy ES (acc_norm) | **89.47 (86.95, 91.99)** | 87.37 (84.64, 90.10) | -2.10 | 88.42 (85.79, 91.05) | -1.05 | 87.72 (85.02, 90.42) | -1.75 | 88.77 (86.18, 91.36) | -0.70 | 82.46 (79.33, 85.59) | -7.01 |
+| ARC Challenge ES (acc_norm) | **81.94 (77.57, 86.31)** | 77.59 (72.86, 82.32) | -4.35 | 80.94 (76.48, 85.40) | -1.00 | 80.60 (76.11, 85.09) | -1.34 | **81.94 (77.57, 86.31)** | +0.00 | 77.93 (73.22, 82.64) | -4.01 |
+| PIQA ES (acc_norm) | **83.00 (75.60, 90.40)** | 79.00 (70.98, 87.02) | -4.00 | 77.00 (68.71, 85.29) | -6.00 | 80.00 (72.12, 87.88) | -3.00 | 82.00 (74.43, 89.57) | -1.00 | 79.00 (70.98, 87.02) | -4.00 |
+| HellaSwag ES (acc_norm) | **73.49 (72.60, 74.38)** | 71.83 (70.92, 72.74) | -1.66 | 72.53 (71.63, 73.43) | -0.96 | 72.74 (71.84, 73.64) | -0.75 | 72.89 (71.99, 73.79) | -0.60 | 71.86 (70.95, 72.77) | -1.63 |
+| COPA ES (acc) | 82.00 (74.43, 89.57) | **83.00 (75.60, 90.40)** | +1.00 | **83.00 (75.60, 90.40)** | +1.00 | 82.00 (74.43, 89.57) | +0.00 | 82.00 (74.43, 89.57) | +0.00 | 79.00 (70.98, 87.02) | -3.00 |
+| XStoryCloze ES (acc) | 75.25 (73.07, 77.43) | 74.39 (72.19, 76.59) | -0.86 | 75.31 (73.14, 77.48) | +0.06 | **76.04 (73.89, 78.19)** | +0.79 | 74.85 (72.66, 77.04) | -0.40 | 73.92 (71.71, 76.13) | -1.33 |
+| TruthfulQA-MC1 ES (acc) | **32.07 (28.81, 35.33)** | 27.63 (24.51, 30.75) | -4.44 | 28.90 (25.74, 32.06) | -3.17 | 29.78 (26.59, 32.97) | -2.29 | 29.02 (25.85, 32.19) | -3.05 | 28.52 (25.37, 31.67) | -3.55 |
+| WNLI ES (acc) | 43.66 (32.04, 55.28) | 42.25 (30.68, 53.82) | -1.41 | 38.03 (26.66, 49.40) | -5.63 | 50.70 (38.99, 62.41) | +7.04 | 45.07 (33.41, 56.73) | +1.41 | **57.75 (46.18, 69.32)** | +14.09 |
+| MGSM ES (exact_match) | **27.20 (21.67, 32.73)** | 22.40 (17.22, 27.58) | -4.80 | 24.00 (18.70, 29.30) | -3.20 | 20.80 (15.76, 25.84) | -6.40 | 20.00 (15.03, 24.97) | -7.20 | 15.20 (10.74, 19.66) | -12.00 |
+| GPQA Main ES (acc) | 31.03 (26.74, 35.32) | 28.12 (23.95, 32.29) | -2.91 | 28.79 (24.59, 32.99) | -2.24 | 33.04 (28.68, 37.40) | +2.01 | **33.48 (29.10, 37.85)** | +2.45 | 29.91 (25.67, 34.15) | -1.12 |
+| Average | **65.65 (64.18, 67.12)** | 62.17 (60.69, 63.65) | -3.48 | 63.29 (61.81, 64.77) | -2.36 | 64.22 (62.73, 65.71) | -1.43 | 63.90 (62.43, 65.37) | -1.75 | 62.43 (60.93, 63.93) | -3.22 |
+
+*Note. In bold the highest value per column. Gain columns show signed score-point 
+differences from the corresponding base model. In parenthesis the 95% confidence 
+intervals, which approximates normal intervals computed as the average score ± 1.96 
+times its propagated standard error.*
+
+**English benchmarks**
+
+As with the Spanish benchmarks, the base model leads on most English tasks. `LoRA rank 64` 
+ties the base on `PIQA` and `COPA`, while `rank 512` ties it on `ARC Challenge`. 
+Among the LoRA variants, `rank 64` has the smallest performance drop on six of the 
+14 rows, followed by `rank 256` on four. Overall, `rank 256` performs best after the 
+base model. 
+
+| Benchmark | Base | C7 Full CPT | Gain C7 Full | LoRA r64 | Gain r64 | LoRA r128 | Gain r128 | LoRA r256 | Gain r256 | LoRA r512 | Gain r512 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Global MMLU Lite EN (acc) | **74.25 (69.96, 78.54)** | 69.00 (64.46, 73.54) | -5.25 | 70.50 (66.03, 74.97) | -3.75 | 71.00 (66.55, 75.45) | -3.25 | 70.00 (65.50, 74.50) | -4.25 | 68.75 (64.20, 73.30) | -5.50 |
+| Belebele EN (acc) | **89.78 (87.80, 91.76)** | 86.33 (84.08, 88.58) | -3.45 | 87.33 (85.16, 89.50) | -2.45 | 86.89 (84.68, 89.10) | -2.89 | 85.89 (83.61, 88.17) | -3.89 | 86.00 (83.73, 88.27) | -3.78 |
+| MultiWikiQA EN (F1) | **81.52 (80.64, 82.40)** | 73.90 (72.89, 74.91) | -7.62 | 78.16 (77.22, 79.10) | -3.36 | 76.74 (75.77, 77.71) | -4.78 | 77.12 (76.16, 78.08) | -4.40 | 75.69 (74.70, 76.68) | -5.83 |
+| ARC Easy EN (acc_norm) | **83.51 (80.46, 86.56)** | 77.72 (74.30, 81.14) | -5.79 | 81.40 (78.20, 84.60) | -2.11 | 78.95 (75.60, 82.30) | -4.56 | 80.35 (77.09, 83.61) | -3.16 | 73.51 (69.88, 77.14) | -10.00 |
+| ARC Challenge EN (acc_norm) | **65.22 (59.81, 70.63)** | 61.20 (55.67, 66.73) | -4.02 | 62.54 (57.04, 68.04) | -2.68 | 63.55 (58.09, 69.01) | -1.67 | 64.88 (59.46, 70.30) | -0.34 | **65.22 (59.81, 70.63)** | +0.00 |
+| PIQA EN (acc_norm) | **83.00 (75.60, 90.40)** | 79.00 (70.98, 87.02) | -4.00 | **83.00 (75.60, 90.40)** | +0.00 | 82.00 (74.43, 89.57) | -1.00 | 81.00 (73.27, 88.73) | -2.00 | 79.00 (70.98, 87.02) | -4.00 |
+| HellaSwag EN (acc_norm) | 81.29 (80.53, 82.05) | 80.61 (79.84, 81.38) | -0.68 | 80.98 (80.21, 81.75) | -0.31 | 81.19 (80.43, 81.95) | -0.10 | **81.67 (80.91, 82.43)** | +0.38 | 81.51 (80.75, 82.27) | +0.22 |
+| WNLI EN (acc) | 30.99 (20.16, 41.82) | 33.80 (22.72, 44.88) | +2.81 | 26.76 (16.39, 37.13) | -4.23 | **40.85 (29.33, 52.37)** | +9.86 | **40.85 (29.33, 52.37)** | +9.86 | **40.85 (29.33, 52.37)** | +9.86 |
+| COPA EN (acc) | **88.00 (81.60, 94.40)** | 87.00 (80.38, 93.62) | -1.00 | **88.00 (81.60, 94.40)** | +0.00 | 87.00 (80.38, 93.62) | -1.00 | 83.00 (75.60, 90.40) | -5.00 | 86.00 (79.16, 92.84) | -2.00 |
+| XStoryCloze EN (acc) | 80.61 (78.62, 82.60) | 81.80 (79.85, 83.75) | +1.19 | 81.93 (79.99, 83.87) | +1.32 | 81.87 (79.93, 83.81) | +1.26 | 81.07 (79.09, 83.05) | +0.46 | **82.59 (80.68, 84.50)** | +1.98 |
+| MGSM EN (exact_match) | **30.80 (25.07, 36.53)** | 26.40 (20.92, 31.88) | -4.40 | 21.20 (16.12, 26.28) | -9.60 | 24.00 (18.70, 29.30) | -6.80 | 27.60 (22.05, 33.15) | -3.20 | 14.00 (9.69, 18.31) | -16.80 |
+| GPQA Main EN (acc) | 32.14 (27.81, 36.47) | **34.60 (30.19, 39.01)** | +2.46 | 33.48 (29.10, 37.85) | +1.34 | 33.93 (29.54, 38.32) | +1.79 | 34.15 (29.75, 38.55) | +2.01 | 31.70 (27.39, 36.01) | -0.44 |
+| TruthfulQA-MC1 EN (acc) | **28.40 (25.31, 31.49)** | 24.24 (21.30, 27.18) | -4.16 | 25.70 (22.70, 28.70) | -2.70 | 25.21 (22.23, 28.19) | -3.19 | 25.70 (22.70, 28.70) | -2.70 | 24.48 (21.53, 27.43) | -3.92 |
+| Average | **65.35 (63.93, 66.77)** | 62.74 (61.28, 64.20) | -2.61 | 63.15 (61.68, 64.62) | -2.20 | 64.09 (62.63, 65.55) | -1.26 | 64.10 (62.61, 65.59) | -1.25 | 62.25 (60.78, 63.72) | -3.10 |
+
+*Note. In bold the highest value per column. Gain columns show signed score-point 
+differences from the corresponding base model. In parenthesis the 95% confidence 
+intervals, which approximates normal intervals computed as the average score ± 1.96 
+times its propagated standard error.*
+
+**CPT method finding**
+
+For the Guarani benchmarks, LoRA models outperform the base and `full-CPT` variants 
+on most tasks, with `WNLI` as an exception. On the English and Spanish benchmarks, 
+the base model leads overall, while LoRA variants generally show smaller score drops 
+than full CPT. Among the LoRA variants, `rank 256` offers the strongest overall balance: 
+it has the highest Guarani average, the smallest English average drop, and the second 
+smallest Spanish average drop.
+
+> [!IMPORTANT]
+> After evaluating the LoRA variants across languages and tasks and comparing them 
+> with the full-CPT results, `rank 256` offers the strongest overall performance.
+
+#### LoRA 256 CPT using C7 on Gemma 3 and 4
+
+The next step is to conduct `LoRA 256` CPT using the best data mixture configuration, 
+`C7` on the following variants of the Gemma family: `Gemma-3 12B`, `Gemma 4 E2B`,
+and `Gemma 4 12B`. The developed 3 models will be evaluated employing the Guarani, 
+Spanish, and English benchmarks used in previous experiments.
