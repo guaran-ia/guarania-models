@@ -1,6 +1,6 @@
 # Gemma3 4B (Full CPT)
 
-| Perplexity metric | base | C1 | C2 | C7 |
+| Perplexity metric | base | C1 (Full CPT) | C2 (Full CPT) | C7 (Full CPT) |
 | --- | --- | --- | --- | --- |
 | word perplexity | 6273.23 | 555.70 | 619.83 | **552.90** |
 | byte perplexity | 2.88 | 2.15 | 2.18 | **2.15** |

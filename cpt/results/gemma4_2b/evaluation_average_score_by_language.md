@@ -2,8 +2,11 @@
 
 | Variant | Guarani Average | Guarani Gain | English Average | English Gain | Spanish Average | Spanish Gain |
 | --- | --- | --- | --- | --- | --- | --- |
-| base | 23.03 | -- | 53.29 | -- | 52.63 | -- |
-| C7 | **31.26** | **+8.24** | **54.64** | **+1.34** | **53.26** | **+0.63** |
+| base | 26.45 | -- | **58.65 (57.13, 60.17)** | **--** | **57.96 (56.42, 59.49)** | **--** |
+| C7 (Full CPT) | **33.54** | **+7.08** | 58.32 (56.80, 59.83) | -0.33 | 56.92 (55.39, 58.45) | -1.03 |
+
+>[!Note]
+> Values in parentheses are the lower and upper bounds of an approximate 95% confidence interval around the average score, computed as the average ± 1.96 times its propagated standard error. Average standard errors assume independent benchmark estimates. An interval is omitted when any included benchmark lacks a finite standard error in the evaluation output. FLORES+ chrF++ directions contribute to both their source and target language averages; FLORES+ BLEU is excluded.
 
 ## Variant reference
 * C1: Kuatia (43,677,319 tokens)

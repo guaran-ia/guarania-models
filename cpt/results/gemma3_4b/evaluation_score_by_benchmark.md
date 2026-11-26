@@ -1,22 +1,24 @@
 # Gemma3 4B (Full CPT)
 
-| benchmark | base (-95% CI, +95% CI) | C1 (-95% CI, +95% CI) | Gain C1 | C2 (-95% CI, +95% CI) | Gain C2 | C7 (-95% CI, +95% CI) | Gain C7 |
+| benchmark | base | C1 (Full CPT) | Gain C1 (Full CPT) | C2 (Full CPT) | Gain C2 (Full CPT) | C7 (Full CPT) | Gain C7 (Full CPT) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Guarani** |  |  |  |  |  |  |  |
 | Global MMLU Lite GN (acc) | 36.00 (31.29, 40.71) | 42.25 (37.40, 47.10) | +6.25 | **44.25 (39.38, 49.12)** | +8.25 | **44.25 (39.38, 49.12)** | +8.25 |
-| MGSM GN (exact_match) | 4.93 (1.36, 8.50) | **5.63 (1.82, 9.44)** | +0.70 | 4.23 (0.91, 7.55) | -0.70 | **5.63 (1.82, 9.44)** | +0.70 |
+| MGSM GN (exact_match) | 9.60 (5.94, 13.26) | 14.80 (10.39, 19.21) | +5.20 | 14.40 (10.04, 18.76) | +4.80 | **15.20 (10.74, 19.66)** | +5.60 |
 | WNLI GN (acc) | 40.82 (26.92, 54.72) | **42.86 (28.86, 56.86)** | +2.04 | 40.82 (26.92, 54.72) | +0.00 | **42.86 (28.86, 56.86)** | +2.04 |
+| PIQA GN (acc_norm) | 50.00 (40.15, 59.85) | 49.00 (39.15, 58.85) | -1.00 | **52.00 (42.16, 61.84)** | +2.00 | 47.00 (37.17, 56.83) | -3.00 |
 | Belebele GN (acc) | 34.11 (31.01, 37.21) | 42.00 (38.77, 45.23) | +7.89 | 42.67 (39.44, 45.90) | +8.56 | **43.33 (40.09, 46.57)** | +9.22 |
 | MultiWikiQA GN (F1) | 16.93 (16.04, 17.82) | 30.72 (29.68, 31.76) | +13.79 | 30.47 (29.44, 31.50) | +13.54 | **33.74 (32.66, 34.82)** | +16.81 |
 | FLORES+ EN->GN (chrF++) | 7.93 | **27.63** | +19.70 | 26.75 | +18.82 | 27.21 | +19.28 |
 | FLORES+ GN->EN (chrF++) | 27.05 | 39.12 | +12.07 | 38.86 | +11.81 | **39.62** | +12.57 |
 | FLORES+ ES->GN (chrF++) | 8.14 | 27.43 | +19.29 | 27.09 | +18.95 | **27.54** | +19.40 |
 | FLORES+ GN->ES (chrF++) | 25.45 | 34.32 | +8.87 | 33.78 | +8.33 | **34.45** | +9.00 |
-| Average | 22.37 | 32.44 | +10.07 | 32.10 | +9.73 | **33.18** | +10.81 |
+| Average | 25.60 | 35.01 | +9.41 | 35.11 | +9.51 | **35.52** | +9.92 |
 | **Spanish** |  |  |  |  |  |  |  |
-| benchmark | base (-95% CI, +95% CI) | C1 (-95% CI, +95% CI) | Gain C1 | C2 (-95% CI, +95% CI) | Gain C2 | C7 (-95% CI, +95% CI) | Gain C7 |
+| benchmark | base | C1 (Full CPT) | Gain C1 (Full CPT) | C2 (Full CPT) | Gain C2 (Full CPT) | C7 (Full CPT) | Gain C7 (Full CPT) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Global MMLU Lite ES (acc) | **62.75 (58.01, 67.49)** | 61.00 (56.21, 65.79) | -1.75 | 59.25 (54.43, 64.07) | -3.50 | 59.75 (54.94, 64.56) | -3.00 |
+| INCLUDE 2.0 ES (em_soft) | **51.15 (50.34, 51.96)** |  |  |  |  |  |  |
 | Belebele ES (acc) | **70.44 (67.46, 73.42)** | 68.00 (64.95, 71.05) | -2.44 | 67.89 (64.84, 70.94) | -2.55 | 67.33 (64.26, 70.40) | -3.11 |
 | MultiWikiQA ES (F1) | **76.13 (75.14, 77.12)** | 72.12 (71.09, 73.15) | -4.01 | 71.22 (70.17, 72.27) | -4.91 | 72.07 (71.03, 73.11) | -4.06 |
 | ARC Easy ES (acc_norm) | 81.93 (78.77, 85.09) | 81.40 (78.20, 84.60) | -0.53 | **82.11 (78.96, 85.26)** | +0.18 | **82.11 (78.96, 85.26)** | +0.18 |
@@ -29,9 +31,9 @@
 | WNLI ES (acc) | 49.30 (37.59, 61.01) | **50.70 (38.99, 62.41)** | +1.40 | 49.30 (37.59, 61.01) | +0.00 | 42.25 (30.68, 53.82) | -7.05 |
 | MGSM ES (exact_match) | 10.80 (6.94, 14.66) | 12.00 (7.96, 16.04) | +1.20 | **12.40 (8.31, 16.49)** | +1.60 | 12.00 (7.96, 16.04) | +1.20 |
 | GPQA Main ES (acc) | **29.24 (25.02, 33.46)** | 28.12 (23.95, 32.29) | -1.12 | 27.01 (22.89, 31.13) | -2.23 | 27.01 (22.89, 31.13) | -2.23 |
-| Average | **60.02 (58.50, 61.54)** | 59.51 (57.99, 61.03) | -0.51 | 59.46 (57.95, 60.97) | -0.56 | 58.58 (57.07, 60.09) | -1.44 |
+| Average | 59.39 (57.98, 60.80) | **59.51 (57.99, 61.03)** | +0.12 | 59.46 (57.95, 60.97) | +0.07 | 58.58 (57.07, 60.09) | -0.81 |
 | **English** |  |  |  |  |  |  |  |
-| benchmark | base (-95% CI, +95% CI) | C1 (-95% CI, +95% CI) | Gain C1 | C2 (-95% CI, +95% CI) | Gain C2 | C7 (-95% CI, +95% CI) | Gain C7 |
+| benchmark | base | C1 (Full CPT) | Gain C1 (Full CPT) | C2 (Full CPT) | Gain C2 (Full CPT) | C7 (Full CPT) | Gain C7 (Full CPT) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Global MMLU Lite EN (acc) | **68.00 (63.42, 72.58)** | 66.25 (61.61, 70.89) | -1.75 | 64.50 (59.80, 69.20) | -3.50 | 65.75 (61.09, 70.41) | -2.25 |
 | Belebele EN (acc) | **76.78 (74.02, 79.54)** | 75.11 (72.28, 77.94) | -1.67 | 73.56 (70.68, 76.44) | -3.22 | 73.56 (70.68, 76.44) | -3.22 |
@@ -49,7 +51,7 @@
 | Average | **61.83 (60.35, 63.31)** | 61.77 (60.32, 63.22) | -0.06 | 60.10 (58.67, 61.53) | -1.73 | 60.47 (59.02, 61.92) | -1.36 |
 
 >[!Note]
-> 95% confidence intervals are approximate normal intervals computed as the score or average ± 1.96 times its standard error. Average standard errors assume independent benchmark estimates. An interval is omitted when the evaluation output lacks a finite standard error. Gain columns show signed score-point differences from the corresponding base model; average gains use displayed rounded scores. FLORES+ BLEU is excluded; FLORES+ chrF++ is reported by translation direction.
+> Values in parentheses are the lower and upper bounds of an approximate 95% confidence interval around the score, computed as the score ± 1.96 times its standard error. Average standard errors assume independent benchmark estimates. An interval is omitted when the evaluation output lacks a finite standard error. Gain columns show signed score-point differences from the corresponding base model; average gains use displayed rounded scores. FLORES+ BLEU is excluded; FLORES+ chrF++ is reported by translation direction.
 
 ## Variant reference
 * C1: Kuatia (43,677,319 tokens)

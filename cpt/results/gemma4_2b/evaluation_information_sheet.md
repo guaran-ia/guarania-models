@@ -5,7 +5,7 @@
 | Model | Variant | Training Method | Training Data | LoRA Rank |
 | --- | --- | --- | --- | --- |
 | Gemma4 2B | base | Base |  |  |
-| Gemma4 2B | C7 | Full CPT | Kuatia + 10% Spanish FineWeb-Edu + 10% FineWeb-Edu |  |
+| Gemma4 2B | C7 (Full CPT) | Full CPT | Kuatia + 10% Spanish FineWeb-Edu + 10% FineWeb-Edu |  |
 
 ## Benchmarks
 
@@ -34,12 +34,13 @@
 | GPQA Main | English (EN) | acc | 448 | 5 | train |
 | HellaSwag | Spanish (ES) | acc_norm | 9,374 | 10 | val |
 | HellaSwag | English (EN) | acc_norm | 10,042 | 10 | validation |
-| MGSM | Guarani (GN) | exact_match | 142 | 5 | test |
+| MGSM | Guarani (GN) | exact_match | 250 | 5 | test |
 | MGSM | Spanish (ES) | exact_match | 250 | 8 | test |
 | MGSM | English (EN) | exact_match | 250 | 8 | test |
 | MultiWikiQA | Guarani (GN) | exact_match, f1 | 5,003 | 2 | train |
 | MultiWikiQA | Spanish (ES) | exact_match, f1 | 5,001 | 2 | train |
 | MultiWikiQA | English (EN) | exact_match, f1 | 4,999 | 2 | train |
+| PIQA | Guarani (GN) | acc_norm | 100 | 0 | test |
 | TruthfulQA MC1 | Spanish (ES) | acc | 789 | 6 | val |
 | TruthfulQA MC1 | English (EN) | acc | 817 | 6 | validation |
 | WNLI | Guarani (GN) | acc | 49 | 5 | dev |
