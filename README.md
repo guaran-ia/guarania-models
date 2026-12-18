@@ -18,3 +18,9 @@ This repository contains technical artifacts used to develop and evaluate langua
 - Results: [Gemma 4 4B benchmark scores](cpt/results/gemma4_4b/evaluation_score_by_benchmark.md), [perplexity](cpt/results/gemma4_4b/evaluation_perplexity.md), and [language averages](cpt/results/gemma4_4b/evaluation_average_score_by_language.md)
 
 For the current experimental design, findings, and interpretation, see [REPORT.md](REPORT.md).
+
+## Model release
+
+- Release target: [GuaranIA PT on Hugging Face](https://huggingface.co/guaran-ia/guarania-pt) — Gemma 4 12B LoRA adapter trained with the C7 corpus mixture. The [model card](cpt/outputs/train/gemma4_12b/experiments/lora/rank_256/C7_kuatia_es10_en10/README.md) and adapter files are prepared in that output directory.
+
+The release card links back to [REPORT.md](REPORT.md) for the development methodology and experimental context.
